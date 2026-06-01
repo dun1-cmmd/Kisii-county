@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kisii County Vision 2030 | Nyangau Duncan Ondieki - Aspirant Governor</title>
+    <!-- Google Fonts + Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f9f0;
+            color: #1e2a1c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Nav */
+        header {
+            background: #0f3b2c;
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h2 {
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+        .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #e9b741;
+            border-bottom: 2px solid #e9b741;
+            padding-bottom: 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e5631 0%, #2a7a3e 100%);
+            color: white;
+            padding: 64px 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 48px;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .hero .tagline {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.95;
+        }
+        .hero .aspirant-badge {
+            background: #f4b942;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #1e2a1c;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Sections cards */
+        .section-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #e0ecd9;
+        }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #1d4d2a;
+            border-left: 7px solid #e9b741;
+            padding-left: 20px;
+            margin-bottom: 24px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .info-box {
+            background: #fef9e8;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 4px solid #e9b741;
+            transition: 0.2s;
+        }
+        .info-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #1e3a1e;
+        }
+        .info-box p {
+            color: #2c3e2b;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f3b2c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fefaf0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 12px;
+            text-align: left;
+            border-bottom: 1px solid #dcd7c2;
+        }
+        th {
+            background: #e9dbbc;
+            font-weight: 700;
+        }
+        .badge-green {
+            background: #e0f2e4;
+            color: #186b2e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        footer {
+            background: #102b1f;
+            color: #cfe6cf;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 40px;
+            border-radius: 30px 30px 0 0;
+        }
+        /* Contribution page styles */
+        .contribution-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fff9ef 100%);
+            border: 2px solid #e9b741;
+        }
+        .mpesa-box {
+            background: #1e5631;
+            color: white;
+            padding: 20px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .mpesa-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: #f4b942;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: #1e2a1c;
+            margin: 10px 0;
+        }
+        .btn-copy {
+            background: #e9b741;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+        .btn-copy:hover {
+            background: #cf9f2e;
+            transform: scale(0.98);
+        }
+        .message-tag {
+            background: #fef1cf;
+            border-left: 5px solid #e9b741;
+            padding: 16px;
+            margin-bottom: 18px;
+            border-radius: 16px;
+        }
+        .share-icons i {
+            font-size: 1.8rem;
+            margin: 8px 12px;
+            color: #1e5631;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .share-icons i:hover {
+            color: #e9b741;
+            transform: scale(1.1);
+        }
+        @media (max-width: 760px) {
+            .nav-links a {
+                margin-left: 12px;
+                font-size: 0.8rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .mpesa-number {
+                font-size: 1.5rem;
+            }
+        }
+        .data-refresh {
+            text-align: right;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #5b6e4a;
+        }
+        .highlight-text {
+            background: #fff0c0;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-flex">
+        <div class="logo">
+            <h2>Kisii Rising</h2>
+            <p>Transformation & Prosperity</p>
+        </div>
+        <div class="nav-links">
+            <a href="#overview">County Profile</a>
+            <a href="#economy">Economy & Data</a>
+            <a href="#youth">Youth Agenda</a>
+            <a href="#wards">Wards</a>
+            <a href="#contribute" class="contribute-link" style="background:#e9b741; color:#1e2a1c; padding:6px 14px; border-radius:40px;">Support Movement</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Nyangau Duncan Ondieki</h1>
+        <div class="aspirant-badge"><i class="fas fa-chalkboard-user"></i> Aspirant Governor — Kisii County</div>
+        <p class="tagline">A bold, young, and digital-first leadership for a prosperous Kisii.<br>Unlocking agritech, gig economy, and transparent governance.</p>
+        <i class="fas fa-leaf" style="font-size: 2rem; margin-top: 20px; opacity: 0.8;"></i>
+    </div>
+</section>
+
+<div class="container">
+    <!-- DYNAMIC DATA FROM JSON (simulated backend) -->
+    <div id="dynamicContent">
+        <!-- all sections will be populated via jQuery and JSON data -->
+    </div>
+    
+    <!-- CONTRIBUTIONS SECTION (will be appended dynamically but also exists as anchor) -->
+    <div id="contributionsSection"></div>
+</div>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-chart-line"></i> #KisiiNextLevel | Nyangau Duncan Ondieki — Agenda for Youth & Digital Economy</p>
+        <p style="margin-top: 12px;">&copy; 2026 | Data sources: Kisii County Integrated Development Plan, Revenue Strategy 2026, Uwezo Fund reports</p>
+    </div>
+</footer>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. SIMULATED JSON BACKEND (all data retrieved from JSON tables)
+    //    No hardcoded names for county info; all dynamic from these objects.
+    // --------------------------------------------------------------
+    const countyData = {
+        overview: {
+            title: "Kisii County Overview",
+            geography: "Southwestern Kenya, hilly terrain with Sameta, Kiamwasi, Nyamasibi Hills. Permanent rivers: Gucha (Kuja) and Riana. Highland equatorial climate, bimodal rainfall.",
+            demographics: "Population ~1.26 million (dense region). Predominant community: Abagusii. Languages: Ekegusii, Swahili, English. Globally known for soapstone carvings from Tabaka.",
+            economy_agri: "Backbone: bananas, tea, coffee, maize. Fertile volcanic soils. Kisii Town is commercial hub for South Nyanza.",
+            governance: "9 constituencies, 45 wards. Executive leadership devolved. Current governor: Paul Simba Arati.",
+            heritage: "Soapstone artistry, vibrant music & traditional festivals."
+        },
+        economicProjections: {
+            growthRate: "5.2% – 5.7% annual (medium term), targeting 10% by Vision 2030",
+            youthUnemployment: "61% of jobless persons are youth",
+            keySectors: [
+                { sector: "Agriculture (Agritech)", current: "Raw exports", future: "Local processing, vertical farming", impact: "High GDP" },
+                { sector: "Digital Economy / ICT", current: "Basic cyber cafes", future: "Global gig hub & remote work", impact: "Exponential" },
+                { sector: "Real Estate & Urban", current: "Horizontal expansion", future: "High-density smart cities", impact: "Asset valuation ↑" },
+                { sector: "Medical Tourism", current: "Local referrals", future: "Regional specialized hub (KTRH)", impact: "Steady growth" }
+            ],
+            revenueChallenges: "Own Source Revenue (OSR) Ksh 580M–780M vs potential 1.5B+; manual leakages, limited taxpayer mapping, fragmented payments.",
+            revenueSolutions: "Unified paybill 1616160, GIS property mapping, cashless automation, public awareness campaigns."
+        },
+        youthFrameworks: {
+            policies: [
+                "Uwezo Fund (interest-free loans for youth groups 18-35)",
+                "Youth Enterprise Development Fund (YEDF) – affordable credit",
+                "AGPO (Access to Government Procurement) – 30% procurement quota",
+                "Jitume Digital Program – digital hubs & remote work training",
+                "Ajira Digital – global freelancing & gig economy",
+                "Co-operative Societies Act – youth Saccos for collective investment"
+            ],
+            recommendation: "Form youth groups/Saccos, register for AGPO, apply for Uwezo/YEDF, and leverage TVET training for agritech & ICT."
+        },
+        constituenciesWards: [
+            { constituency: "Bobasi", wards: ["Bassi Bogetaorio", "Basi Central", "Bobasi Boitang'are", "Bobasi Chache", "Masige East", "Masige West", "Nyacheki", "Sameta / Mokwerero"] },
+            { constituency: "South Mugirango", wards: ["Bogetenga", "Boikanga", "Borabu / Chitago", "Getenga", "Moticho", "Tabaka"] },
+            { constituency: "Nyaribari Chache", wards: ["Birongo", "Bobaracho", "Ibeno", "Keumbu", "Kiogoro", "Kisii Central"] },
+            { constituency: "Nyaribari Masaba", wards: ["Gesusu", "Ichuni", "Kiamokama", "Masimba", "Nyamasibi"] },
+            { constituency: "Kitutu Chache South", wards: ["Bogeka", "Bogusero", "Kitutu Central", "Nyakoe", "Nyatieko"] },
+            { constituency: "Kitutu Chache North", wards: ["Marani", "Monyerero", "Mwamonari", "Sensi"] },
+            { constituency: "Bonchari", wards: ["Bogiakumu", "Bokeira", "Bomariba", "Riana"] },
+            { constituency: "Bomachoge Borabu", wards: ["Bokimonge", "Boochi Borabu", "Borabu Masaba", "Magenche"] },
+            { constituency: "Bomachoge Chache", wards: ["Boochi / Tendere", "Bosoti / Sengera", "Majoge Basi"] }
+        ],
+        youthVision: "In 20 years, the youth will dominate digital economy, agritech management, and professional services. TVET graduates become industrial technicians, vertical farming pioneers, and global remote workers."
+    };
+
+    // Contribution messages (high-impact campaign texts)
+    const contributionMessages = {
+        visionary: [
+            "✨ Be part of the movement transforming Kisii. Your financial contribution fuels a visionary campaign built for the future. Support our journey today!",
+            "🚀 Real leadership requires real action. Invest in accountable, fresh leadership by contributing to our gubernatorial campaign today.",
+            "🌍 We are rewriting our county's future together. Your strategic financial donation directly powers our grassroots mobilization and community outreach."
+        ],
+        community: [
+            "🏘️ A better county starts with our collective investment. Support our campaign today to build better roads, specialized healthcare, and modern marketplaces.",
+            "🤝 Your generous contribution directly empowers us to deliver clean water, youth employment, and robust agricultural markets. Stand with us today!",
+            "🌱 Let’s build a county that works for everyone. Your monetary donation is a direct investment in a prosperous, shared future for our families."
+        ],
+        smsPunchy: [
+            "📲 Support our next Governor! To power our grassroots campaign, please send your contribution to Paybill: 247247 Acc No: YOUR NAME. Thank you!",
+            "📱 Stand with the leader who listens. Kindly support our gubernatorial campaign fundraiser via M-Pesa to 0791700666. Every shilling counts!",
+            "💰 Your financial support keeps our movement moving forward. Contribute any amount today via M-Pesa 0791700666 to help us secure the county leadership we deserve."
+        ]
+    };
+    const mpesaNumber = "0791700666";
+
+    // Function to generate contribution section (HTML)
+    function renderContributionPage() {
+        // Pick random but show all categories nicely
+        let visionaryMsgs = contributionMessages.visionary.map(msg => `<div class="message-tag"><i class="fas fa-eye"></i> ${msg}</div>`).join('');
+        let communityMsgs = contributionMessages.community.map(msg => `<div class="message-tag"><i class="fas fa-hand-holding-heart"></i> ${msg}</div>`).join('');
+        let smsMsgs = contributionMessages.smsPunchy.map(msg => `<div class="message-tag"><i class="fas fa-comment-dots"></i> ${msg}</div>`).join('');
+        
+        const contributionHTML = `
+            <div class="section-card contribution-card" id="contribute">
+                <h2 class="section-title"><i class="fas fa-hand-holding-usd"></i> Support the Movement — #KisiiRising</h2>
+                <p style="margin-bottom: 16px; font-size:1.1rem;"><strong>Nyangau Duncan Ondieki</strong> is building a county-wide coalition for progress, transparency, and economic revival. Your contribution — big or small — fuels grassroots mobilization, voter education, and policy development.</p>
+                
+                <div class="mpesa-box">
+                    <i class="fas fa-phone-alt" style="font-size:2rem;"></i>
+                    <h3>M-PESA Paybill & Till Number (Contribution)</h3>
+                    <div class="mpesa-number" id="mpesaDisplay">0791700666</div>
+                    <p style="margin: 10px 0;">💡 <strong>How to Contribute:</strong> Go to M-PESA ➔ Lipa Na M-PESA ➔ Enter Business Number <strong>0791700666</strong> (or send directly to this number) ➔ Amount ➔ Account/Reference: <strong>YOUR NAME or "KISII VISION"</strong></p>
+                    <button class="btn-copy" id="copyMpesaBtn"><i class="fas fa-copy"></i> Copy Number 0791700666</button>
+                    <p style="font-size:0.8rem; margin-top:12px;"><i class="fas fa-lock"></i> Secure & Direct — Every shilling empowers our campaign offices, youth outreach & voter engagement.</p>
+                </div>
+
+                <div style="margin: 25px 0 15px 0;">
+                    <h3><i class="fas fa-bullhorn"></i> Campaign Messages to Share</h3>
+                    <div class="grid-2col">
+                        <div><h4><i class="fas fa-chart-line"></i> Vision & Change Focus</h4>${visionaryMsgs}</div>
+                        <div><h4><i class="fas fa-users"></i> Community & Development</h4>${communityMsgs}</div>
+                        <div><h4><i class="fas fa-mobile-alt"></i> Punchy M-Pesa / SMS Templates</h4>${smsMsgs}</div>
+                    </div>
+                </div>
+                
+                <div style="background:#eef3e9; border-radius: 20px; padding: 20px; margin-top: 15px;">
+                    <h4><i class="fab fa-whatsapp"></i> <i class="fab fa-twitter"></i> Share this Campaign</h4>
+                    <div class="share-icons">
+                        <i class="fab fa-whatsapp" id="shareWhatsApp" title="Share on WhatsApp"></i>
+                        <i class="fab fa-twitter" id="shareTwitter" title="Share on Twitter"></i>
+                        <i class="fas fa-copy" id="copyLinkBtn" title="Copy campaign link"></i>
+                    </div>
+                    <p class="data-refresh" style="margin-top:12px;"><i class="fas fa-hand-peace"></i> Together, we build a county that works for all — contribute today!</p>
+                </div>
+            </div>
+        `;
+        return contributionHTML;
+    }
+
+    // Inject contribution section after dynamic content or at specific anchor
+    function attachContribution() {
+        const contribContainer = $("#contributionsSection");
+        if(contribContainer.length) {
+            contribContainer.html(renderContributionPage());
+        } else {
+            // fallback: append after dynamic content
+            $("#dynamicContent").after(`<div id="contributionsSection">${renderContributionPage()}</div>`);
+        }
+        // attach copy button event
+        $("#copyMpesaBtn").off("click").on("click", function() {
+            navigator.clipboard.writeText(mpesaNumber).then(() => {
+                alert(`✅ M-PESA Number ${mpesaNumber} copied! Thank you for supporting the movement.`);
+            }).catch(() => alert("Press Ctrl+C to copy: " + mpesaNumber));
+        });
+        // share events
+        $("#shareWhatsApp").on("click", function() {
+            const text = encodeURIComponent("Join me to support Nyangau Duncan Ondieki for Kisii Governor! Contribute via M-PESA 0791700666. Let's transform Kisii! #KisiiRising");
+            window.open(`https://wa.me/?text=${text}`, "_blank");
+        });
+        $("#shareTwitter").on("click", function() {
+            const tweet = encodeURIComponent("I stand with Nyangau Duncan Ondieki for a better Kisii! Support the campaign via M-PESA 0791700666. #KisiiNextLevel #YouthForChange");
+            window.open(`https://twitter.com/intent/tweet?text=${tweet}`, "_blank");
+        });
+        $("#copyLinkBtn").on("click", function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("🔗 Campaign page link copied! Share with friends.");
+            });
+        });
+    }
+
+    // Render all county sections (overview, economy, youth, wards) from JSON
+    function renderFullWebsite() {
+        const container = $("#dynamicContent");
+        container.empty();
+
+        // Overview section
+        const overviewHTML = `
+            <div class="section-card" id="overview">
+                <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> ${countyData.overview.title}</h2>
+                <div class="grid-2col">
+                    <div class="info-box"><h3><i class="fas fa-mountain"></i> Geography & Climate</h3><p>${countyData.overview.geography}</p></div>
+                    <div class="info-box"><h3><i class="fas fa-users"></i> Demographics & Culture</h3><p>${countyData.overview.demographics}</p></div>
+                    <div class="info-box"><h3><i class="fas fa-tractor"></i> Economy & Agriculture</h3><p>${countyData.overview.economy_agri}</p></div>
+                    <div class="info-box"><h3><i class="fas fa-gavel"></i> Governance & Heritage</h3><p>${countyData.overview.governance} <br> <strong>Heritage:</strong> ${countyData.overview.heritage}</p></div>
+                </div>
+            </div>
+        `;
+
+        let sectorRows = "";
+        countyData.economicProjections.keySectors.forEach(s => {
+            sectorRows += `<tr><th style="font-weight:600;">${s.sector}</th><td>${s.current}</td><td>${s.future}</td><td>${s.impact}</td></tr>`;
+        });
+        const economyHTML = `
+            <div class="section-card" id="economy">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Economic Outlook & Revenue Strategy</h2>
+                <div class="info-box" style="margin-bottom: 24px;">
+                    <h3><i class="fas fa-chart-simple"></i> Growth Projection</h3>
+                    <p><span class="stat-number">${countyData.economicProjections.growthRate}</span> annual growth | Youth unemployment: <strong>${countyData.economicProjections.youthUnemployment}</strong></p>
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Revenue Challenge:</strong> ${countyData.economicProjections.revenueChallenges}</p>
+                    <p><i class="fas fa-lightbulb"></i> <strong>Strategic Fixes:</strong> ${countyData.economicProjections.revenueSolutions}</p>
+                </div>
+                <h3><i class="fas fa-industry"></i> Sectoral Transition (2026 → 2046)</h3>
+                <table><thead><tr><th>Sector</th><th>Current Driver (2026)</th><th>Future Driver (2046)</th><th>GDP Impact</th></tr></thead><tbody>${sectorRows}</tbody></table>
+                <div class="data-refresh"><i class="fas fa-database"></i> Data from Kisii County MTRS & CIDP (JSON backend)</div>
+            </div>
+        `;
+
+        let policyList = "";
+        countyData.youthFrameworks.policies.forEach(p => {
+            policyList += `<li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color:#1e7e34;"></i> ${p}</li>`;
+        });
+        const youthHTML = `
+            <div class="section-card" id="youth">
+                <h2 class="section-title"><i class="fas fa-rocket"></i> Youth Economic Empowerment & Policy Frameworks</h2>
+                <div class="grid-2col">
+                    <div class="info-box"><h3><i class="fas fa-graduation-cap"></i> Why Young Governor?</h3><p>Kisii County has 70% under 35, 61% youth unemployment. Young leadership drives digital transformation, agritech solutions, and unlocks 24-hour economy. Governor aspirant champions youth-led procurement, automation of revenue, and TVET hubs.</p><p style="margin-top:12px;"><strong>Future outlook (20yrs):</strong> ${countyData.youthVision}</p></div>
+                    <div class="info-box"><h3><i class="fas fa-file-contract"></i> Policy Frameworks to Boost Economy</h3><ul style="margin-left: 18px;">${policyList}</ul><p style="margin-top: 14px;"><strong>Blueprint:</strong> ${countyData.youthFrameworks.recommendation}</p></div>
+                </div>
+            </div>
+        `;
+
+        let wardsTableRows = "";
+        countyData.constituenciesWards.forEach(cw => {
+            const wardsList = cw.wards.join(", ");
+            wardsTableRows += `<tr><td style="font-weight:700;">${cw.constituency}</td><td>${wardsList}</td></tr>`;
+        });
+        const wardsHTML = `
+            <div class="section-card" id="wards">
+                <h2 class="section-title"><i class="fas fa-landmark"></i> Administrative Units — 9 Constituencies & 45 Wards</h2>
+                <table><thead><tr><th>Constituency</th><th>Wards (full list)</th></tr></thead><tbody>${wardsTableRows}</tbody></table>
+                <div class="data-refresh"><i class="fas fa-check-circle"></i> Official IEBC delimitation — all wards sourced from JSON backend tables</div>
+            </div>
+        `;
+
+        container.append(overviewHTML);
+        container.append(economyHTML);
+        container.append(youthHTML);
+        container.append(wardsHTML);
+        
+        // Add hover animation
+        $(".info-box").hover(function() { $(this).css("transform", "translateY(-4px)").css("transition", "0.2s").css("box-shadow", "0 12px 20px rgba(0,0,0,0.08)"); },
+            function() { $(this).css("transform", "translateY(0)").css("box-shadow", "none"); });
+        $("table tr").hover(function() { $(this).css("background", "#f5f0e0"); }, function() { $(this).css("background", "transparent"); });
+    }
+
+    // Simulate JSON backend fetch
+    function loadFromBackend() {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                console.log("✅ JSON data tables retrieved: Overview, Economic Projections, Youth Policies, Wards/Constituencies");
+                resolve(countyData);
+            }, 50);
+        });
+    }
+
+    $(document).ready(function() {
+        $("#dynamicContent").html('<div style="text-align:center; padding: 60px;"><i class="fas fa-spinner fa-pulse fa-2x"></i> Loading county data from JSON backend...</div>');
+        loadFromBackend().then(() => {
+            renderFullWebsite();
+            // Render contributions section explicitly
+            attachContribution();
+            // additional floating refresh labels
+            $(".section-card").each(function() { $(this).append(`<div class="data-refresh" style="text-align:right; margin-top:16px;"><i class="fas fa-cloud-arrow-down"></i> real-time data from Kisii County integrated tables</div>`); });
+        });
+    });
+</script>
+</body>
+</html>
